@@ -49,6 +49,14 @@ export function projectContextMiddleware(options: ProjectContextMiddlewareOption
       .state('projectManager', manager)
       .derive(async ({ request, set }) => {
         try {
+          // Skip project context for non-API routes (static files, SPA pages, health)
+          const url = new URL(request.url, `http://${request.headers.get('host')}`);
+          const needsProject = url.pathname.startsWith('/api/')
+            && url.pathname !== '/api/health';
+          if (!needsProject) {
+            return { projectContext: undefined as unknown as ProjectContext };
+          }
+
           // AC: @multi-directory-daemon ac-1 - Extract X-Kspec-Dir header
           const projectPath = request.headers.get('X-Kspec-Dir') || undefined;
 
