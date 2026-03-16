@@ -7,11 +7,6 @@
 name: Deploy Web UI to GitHub Pages
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'packages/web-ui/**'
-      - '.github/workflows/gh-pages-ui.yml'
   workflow_dispatch:
 
 concurrency:
